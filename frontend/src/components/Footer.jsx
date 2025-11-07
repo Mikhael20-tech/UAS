@@ -1,50 +1,75 @@
-import React from 'react'
-import { assets } from '../assets/assets'
-import { Link } from 'react-router-dom'
+import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <div>
-        <div className='flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10 mt-40 text-sm'>
-            <div>
-                <Link to='/'>
-                    <img src={assets.logo} className='w-32 mb-5 cursor-pointer' alt="Trendify" />
-                </Link>
-                <p className='w-full text-gray-600 md:w-2/3'>Thank you for shopping with Trendify! We're dedicated to bringing you the latest trends and top-quality products. Follow us on social media for updates on new arrivals, exclusive offers, and more. If you have any questions or need assistance, our friendly customer support team is here to help. Subscribe to our newsletter for special discounts and be the first to know about our latest promotions. Your style journey starts here—let's make it unforgettable!</p>
-            </div>
-
-            <div>
-                <p className='mb-5 text-xl font-medium'>COMPANY</p>
-                <ul className='flex flex-col gap-1 text-gray-600'>
-                    <Link to='/'>
-                        <li>Home</li>
-                    </Link>
-                    <Link to='/about'>
-                        <li>About Us</li>
-                    </Link>
-                    <Link to='/about'>
-                        <li>Delivery</li>
-                    </Link>
-                    <Link to='/about'>
-                        <li>Privacy & Policy</li>
-                    </Link>
-                </ul>
-            </div>
-
-            <div>
-                <p className='mb-5 text-xl font-medium'>GET IN TOUCH</p>
-                <ul className='flex flex-col gap-1 text-gray-600'>
-                    <li>+11-558-669-447</li>
-                    <li>contact.trendify@info.com</li>
-                </ul>
-            </div>
-        </div>
+    <footer className="bg-white text-gray-700 border-t border-gray-200 mt-20">
+      <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
+        
+        {/* Kolom 1 - Logo + Deskripsi */}
         <div>
-            <hr />
-            <p className='py-5 text-sm text-center'>Copyright 2024 Trendify. All rights reserved.</p>
-        </div>
-    </div>
-  )
-}
+          <Link to="/">
+            <img
+              src="/logo.png"
+              className="w-28 mb-4 cursor-pointer"
+              alt="Trendify"
+            />
+          </Link>
+          <p className="text-gray-500 leading-relaxed text-xs md:text-sm">
+            Web ini dibuat untuk memfasilitasi kebutuhan sport wear Fakultas FIKK
+            Universitas Negeri Surabaya, berafiliasi dengan sport wear lokal untuk
+            memenuhi kebutuhan olahraga mulai dari sepatu dan lain-lain.
+          </p>
 
-export default Footer
+          {/* Ikon Sosial Media */}
+          <div className="flex items-center gap-3 mt-5">
+            {[
+              { icon: "/facebook.svg", alt: "Facebook", url: "https://facebook.com" },
+              { icon: "/instagram.svg", alt: "Instagram", url: "https://instagram.com" },
+              { icon: "/x.svg", alt: "X", url: "https://x.com" },
+            ].map((item) => (
+              <a
+                key={item.alt}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition"
+              >
+                <img src={item.icon} alt={item.alt} className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Kolom 2 - Menu Company */}
+        <div>
+          <p className="mb-4 text-base font-semibold text-gray-800">Company</p>
+          <ul className="flex flex-col gap-2 text-gray-600 text-sm">
+            <Link to="/"><li>Home</li></Link>
+            <Link to="/about"><li>About Us</li></Link>
+            <Link to="/about"><li>Delivery</li></Link>
+            <Link to="/about"><li>Privacy & Policy</li></Link>
+          </ul>
+        </div>
+
+        {/* Kolom 3 - Kontak */}
+        <div>
+          <p className="mb-4 text-base font-semibold text-gray-800">Contact</p>
+          <ul className="text-gray-600 text-sm">
+            <li>+11-558-669-447</li>
+            <li>contact.trendify@info.com</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="border-t border-gray-200">
+        <p className="py-4 text-center text-xs text-gray-500">
+          © 2024 Trendify. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

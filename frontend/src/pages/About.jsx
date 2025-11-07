@@ -10,15 +10,53 @@ const About = () => {
         <Title text1={'ABOUT'} text2={'US'} />
       </div>
       <div className='flex flex-col gap-16 my-10 md:flex-row'>
-        <img className='w-full md:max-w-[450px]' src={assets.about_img} alt="About Photo" />
-        <div className='flex flex-col justify-center gap-6 text-gray-600 md:w-2/4'>
-          <p>Welcome to Trendify, where style meets quality. Our mission is to bring you the latest fashion trends and must-have items, all curated with an eye for quality and design. We believe that everyone deserves to express themselves through fashion, and we're here to make that easier and more enjoyable. Our collections are carefully selected to offer you a range of options that cater to every taste and occasion.</p>
-          <p>At Trendify, we prioritize your satisfaction. From the moment you browse our site to the day your order arrives, we are dedicated to providing a seamless shopping experience. Our team is always on the lookout for the latest trends, ensuring that you have access to the freshest styles as soon as they hit the runway. Thank you for choosing Trendify. We’re excited to be a part of your style journey.</p>
-          <b className='text-gray-800'>Our Mission</b>
-          <p>At Trendify, our mission is to empower you to express your unique style with high-quality, on-trend fashion. We strive to make fashion accessible to all, offering diverse products that inspire confidence.</p>
-          <b className='text-gray-800'>Our Vision</b>
-          <p>At Trendify, our vision is to be a global fashion leader, known for cutting-edge style and quality. We aim to inspire confidence and creativity, making Trendify the go-to choice for individual expression.</p>
-        </div>
+      <img
+  className="w-full max-w-[250px] h-[320px] object-cover object-top rounded-2xl shadow-md hover:shadow-xl transition-all duration-500"
+  src="/public/logo.png"
+  alt="UNESA"
+/>
+
+        <div className="max-w-4xl px-6 mx-auto mt-10 text-lg leading-relaxed text-center text-gray-600 space-y-4">
+        <p>
+          Web ini dibuat untuk memfasilitasi kebutuhan sport wear Fakultas FIKK
+          Universitas Negeri Surabaya. Kami berafiliasi dengan brand sport wear
+          lokal untuk memenuhi kebutuhan olahraga mulai dari sepatu, pakaian, dan
+          perlengkapan lainnya yang mendukung aktivitas fisik mahasiswa,
+          masyarakat, dan civitas akademika FIKK.
+        </p>
+
+        <p>
+          Website e-commerce ini dikembangkan oleh tim mahasiswa yang memiliki
+          tujuan untuk menyediakan kebutuhan olahraga bagi sivitas akademika
+          universitas. Kami ingin menghadirkan pengalaman berbelanja yang mudah
+          dan modern, langsung dari kampus.
+        </p>
+
+        <p>
+          Dengan berfokus pada produk dari brand-brand lokal, kami tidak hanya
+          membantu pengguna mendapatkan perlengkapan olahraga berkualitas,
+          tetapi juga turut memajukan industri kreatif dalam negeri.
+        </p>
+
+        <p>
+          Kami percaya bahwa olahraga bukan hanya soal aktivitas fisik,
+          melainkan juga gaya hidup dan ekspresi diri. Karena itu, kami
+          menghadirkan sepatu, pakaian, dan aksesori olahraga yang nyaman,
+          fungsional, dan stylish.
+        </p>
+
+        <p>
+          Website ini dirancang dengan antarmuka yang bersahabat, cepat, dan
+          mudah digunakan oleh semua kalangan, termasuk mahasiswa, dosen, dan
+          masyarakat umum.
+        </p>
+
+        <p>
+          Visi kami adalah menjadi platform e-commerce universitas pertama yang
+          mampu menghubungkan dunia pendidikan dengan industri olahraga lokal
+          secara berkelanjutan.
+        </p>
+      </div>
       </div>
       <div className='py-4 text-xl'>
         <Title text1={'WHY'} text2={'CHOOSE US'} />

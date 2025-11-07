@@ -6,22 +6,19 @@ const ProductItem = ({ id, image, name, price }) => {
   const { currency } = useContext(ShopContext);
 
   return (
-    <Link className="text-gray-700 cursor-pointer" to={`/product/${id}`}>
-      <div className="overflow-hidden">
+    <Link
+      to={`/product/${id}`}
+      className="text-gray-700 cursor-pointer hover:text-black transition"
+    >
+      <div className="overflow-hidden rounded-xl shadow-sm hover:shadow-md transition">
         <img
-          className="transition ease-in-out hover:scale-110"
           src={image[0]}
-          alt="Product"
+          alt={name}
+          className="w-full h-auto transition-transform duration-300 ease-in-out hover:scale-105"
         />
       </div>
-      <p className="pt-3 pb-1 text-sm">{name}</p>
-      <p className="text-sm font-medium">
-        {currency}&nbsp;
-        {price.toLocaleString(undefined, {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })}
-      </p>
+      <p className="pt-3 pb-1 text-sm font-medium">{name}</p>
+      <p className="text-sm font-semibold text-gray-800">{currency(price)}</p>
     </Link>
   );
 };

@@ -1,28 +1,83 @@
-import React from 'react'
-import Title from '../components/Title'
-import { assets } from '../assets/assets'
-import NewsLetterBox from '../components/NewsLetterBox'
+import React from "react";
+import Title from "../components/Title";
 
 const Contact = () => {
-  return (
-    <div>
-      <div className='pt-10 text-2xl text-center border-t'>
-        <Title text1={'CONTACT'} text2={'US'} />
-      </div>
-      <div className='flex flex-col justify-center gap-10 my-10 md:flex-row mb-28'>
-        <img className='w-full md:max-w-[480px]' src={assets.contact_img} alt="Contact Photo" />
-        <div className='flex flex-col items-start justify-center gap-6'>
-          <p className='text-xl font-semibold text-gray-600'>Our Store</p>
-          <p className='text-gray-500'>Trendify 354 Fashion Lane <br />Los Angeles, SC 45678, USA</p>
-          <p className='text-gray-500'>Tel: (+11)-558-669-447 <br />Email: contact.trendify@info.com</p>
-          <p className='text-xl font-semibold text-gray-600'>Careers at Forever</p>
-          <p className='text-gray-500'>Join us at Trendify! Explore job openings and help shape the future of fashion. <br />Explore our current job openings and discover how you can contribute to our mission of setting trends and creating style.</p>
-          <button className='px-8 py-4 text-sm transition-all duration-500 border border-black hover:bg-gray-800 hover:text-white'>Explore Jobs</button>
-        </div>
-      </div>
-      <NewsLetterBox />
-    </div>
-  )
-}
+  // ✅ Data 5 orang (ganti sesuai data asli kamu)
+  const teamMembers = [
+    {
+      id: 1,
+      name: "Dea Ais Renata",
+      nim: "24050974073",
+      ig: "deaaiss",
+      img: "../team/Dea.jpg",
+    },
+    {
+      id: 2,
+      name: "Muhammad Syamil Atillah",
+      nim: "24050974077",
+      ig: "syamlah._",
+      img: "../team/Syamil.png",
+    },
+    {
+      id: 3,
+      name: "Mikhael Yuli A.E.P",
+      nim: "24050974086",
+      ig: "myeap29",
+      img: "../team/MikhaelYuli.png",
+    },
+    {
+      id: 4,
+      name: "Putri Nabilah",
+      nim: "24050974088",
+      ig: "ptrnabilah",
+      img: "../team/PutriNabilah.png",
+    },
+    {
+      id: 5,
+      name: "Sanfinatul Latifah",
+      nim: "24050974093",
+      ig: "sfinalth_",
+      img: "../team/Safinatul.png",
+    },
+  ];
 
-export default Contact
+  return (
+    <div className="pb-20 border-t">
+      {/* 🔹 Judul */}
+      <div className="pt-10 text-2xl text-center">
+        <Title text1={"OUR"} text2={"TEAM"} />
+      </div>
+
+      {/* 👥 Grid Foto Anggota */}
+      <div className="grid grid-cols-1 gap-10 px-6 mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {teamMembers.map((member) => (
+          <div
+            key={member.id}
+            className="flex flex-col items-center p-4 transition-all duration-500 border rounded-2xl hover:shadow-xl hover:-translate-y-1"
+          >
+            <img
+              src={member.img}
+              alt={member.name}
+              className="object-cover w-40 h-40 rounded-full shadow-md"
+            />
+            <h3 className="mt-4 text-lg font-semibold">{member.name}</h3>
+            <p className="text-gray-600">{member.nim}</p>
+            <a
+              href={`https://instagram.com/${member.ig}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pink-500 transition-all duration-300 hover:text-pink-700"
+            >
+              @{member.ig}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* 🏫 Deskripsi di bawah foto */}
+      
+    </div>
+  );
+};
+
+export default Contact;

@@ -18,6 +18,17 @@ const Add = ({ token }) => {
   const [sizes, setSizes] = useState([]);
   const [bestSeller, setBestSeller] = useState(false);
 
+  // === DYNAMIC SIZE OPTIONS ===
+  const getAvailableSizes = () => {
+    if (subCategory === "Footwear") {
+      return ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
+    } else if (subCategory === "Accessories" || subCategory === "Merchandise") {
+      return ["One Size"];
+    } else {
+      return ["S", "M", "L", "XL", "XXL"];
+    }
+  };
+
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     try {
@@ -36,11 +47,9 @@ const Add = ({ token }) => {
       formData.append("sizes", JSON.stringify(sizes));
       formData.append("bestSeller", bestSeller);
 
-      const response = await axios.post(
-        backendUrl + "/api/product/add",
-        formData,
-        { headers: { token } }
-      );
+      const response = await axios.post(`${backendUrl}/api/product/add`, formData, {
+        headers: { token },
+      });
 
       if (response.data.success) {
         toast.success(response.data.message);
@@ -69,71 +78,34 @@ const Add = ({ token }) => {
   };
 
   return (
-    <form
-      onSubmit={onSubmitHandler}
-      className="flex flex-col items-start w-full gap-3"
-    >
+    <form onSubmit={onSubmitHandler} className="flex flex-col items-start w-full gap-3">
+      {/* Upload Image */}
       <div>
         <p className="mb-2 text-lg font-semibold">Upload Product Image(s)</p>
         <div className="flex gap-2">
-          <label htmlFor="image1">
-            <img
-              className="w-20 border-2 border-gray-500 rounded-lg cursor-pointer"
-              src={!image1 ? assets.upload_area : URL.createObjectURL(image1)}
-              alt="Upload Images"
-            />
-            <input
-              onChange={(e) => setImage1(e.target.files[0])}
-              type="file"
-              id="image1"
-              hidden
-              accept="image/*"
-            />
-          </label>
-          <label htmlFor="image2">
-            <img
-              className="w-20 border-2 border-gray-500 rounded-lg cursor-pointer"
-              src={!image2 ? assets.upload_area : URL.createObjectURL(image2)}
-              alt="Upload Images"
-            />
-            <input
-              onChange={(e) => setImage2(e.target.files[0])}
-              type="file"
-              id="image2"
-              hidden
-              accept="image/*"
-            />
-          </label>
-          <label htmlFor="image3">
-            <img
-              className="w-20 border-2 border-gray-500 rounded-lg cursor-pointer"
-              src={!image3 ? assets.upload_area : URL.createObjectURL(image3)}
-              alt="Upload Images"
-            />
-            <input
-              onChange={(e) => setImage3(e.target.files[0])}
-              type="file"
-              id="image3"
-              hidden
-              accept="image/*"
-            />
-          </label>
-          <label htmlFor="image4">
-            <img
-              className="w-20 border-2 border-gray-500 rounded-lg cursor-pointer"
-              src={!image4 ? assets.upload_area : URL.createObjectURL(image4)}
-              alt="Upload Images"
-            />
-            <input
-              onChange={(e) => setImage4(e.target.files[0])}
-              type="file"
-              id="image4"
-              hidden
-              accept="image/*"
-            />
-          </label>
+          {[setImage1, setImage2, setImage3, setImage4].map((setImg, i) => {
+            const img = [image1, image2, image3, image4][i];
+            return (
+              <label key={i} htmlFor={`image${i + 1}`}>
+                <img
+                  className="w-20 border-2 border-gray-500 rounded-lg cursor-pointer"
+                  src={!img ? assets.upload_area : URL.createObjectURL(img)}
+                  alt="Upload"
+                />
+                <input
+                  onChange={(e) => setImg(e.target.files[0])}
+                  type="file"
+                  id={`image${i + 1}`}
+                  hidden
+                  accept="image/*"
+                />
+              </label>
+            );
+          })}
         </div>
       </div>
+
+      {/* Name & Description */}
       <div className="w-full mt-2">
         <p className="mb-2 text-lg font-semibold">Product Item Name</p>
         <input
@@ -145,17 +117,19 @@ const Add = ({ token }) => {
           required
         />
       </div>
+
       <div className="w-full mt-2">
         <p className="mb-2 text-lg font-semibold">Product Item Description</p>
         <textarea
           onChange={(e) => setDescription(e.target.value)}
           value={description}
           className="w-full px-3 py-2 border-gray-500 max-w-[500px]"
-          type="text"
           placeholder="Enter Product Description"
           required
         />
       </div>
+
+      {/* Category & Subcategory */}
       <div className="flex flex-col w-full gap-2 sm:flex-row sm:gap-8">
         <div>
           <p className="mb-2 text-lg font-semibold">Product Category</p>
@@ -169,8 +143,10 @@ const Add = ({ token }) => {
             <option value="Men">Men</option>
             <option value="Women">Women</option>
             <option value="Kids">Kids</option>
+            <option value="Unisex">Unisex</option>
           </select>
         </div>
+
         <div>
           <p className="mb-2 text-lg font-semibold">Product Sub Category</p>
           <select
@@ -182,9 +158,13 @@ const Add = ({ token }) => {
             <option value="">Select Sub Category</option>
             <option value="Topwear">Topwear</option>
             <option value="Bottomwear">Bottomwear</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Merchandise">Merchandise</option>
             <option value="Winterwear">Winterwear</option>
           </select>
         </div>
+
         <div>
           <p className="mb-2 text-lg font-semibold">Product Price</p>
           <input
@@ -197,10 +177,12 @@ const Add = ({ token }) => {
           />
         </div>
       </div>
+
+      {/* Sizes */}
       <div>
         <p className="mb-2 text-lg font-semibold">Product Sizes</p>
-        <div className="flex gap-3">
-          {["S", "M", "L", "XL", "XXL"].map((size) => (
+        <div className="flex flex-wrap gap-3">
+          {getAvailableSizes().map((size) => (
             <div
               key={size}
               onClick={() =>
@@ -214,7 +196,7 @@ const Add = ({ token }) => {
               <p
                 className={`${
                   sizes.includes(size)
-                    ? "bg-gray-500 text-white rounded-md"
+                    ? "bg-gray-700 text-white rounded-md"
                     : "bg-slate-200"
                 } px-3 py-1 cursor-pointer`}
               >
@@ -224,6 +206,8 @@ const Add = ({ token }) => {
           ))}
         </div>
       </div>
+
+      {/* Best Seller */}
       <div className="flex gap-2 mt-2">
         <input
           type="checkbox"
@@ -235,16 +219,15 @@ const Add = ({ token }) => {
           Add to Best Seller
         </label>
       </div>
+
+      {/* Buttons */}
       <div className="flex flex-col w-full gap-2 sm:flex-row sm:gap-8">
-        <button
-          type="submit"
-          className="px-5 py-2 mt-2 text-white rounded-lg bg-slate-700"
-        >
+        <button type="submit" className="px-5 py-2 mt-2 text-white rounded-lg bg-slate-700">
           Add Product
         </button>
         <button
           type="button"
-          className="px-5 py-2 mt-2 text-white rounded-lg bg-slate-700"
+          className="px-5 py-2 mt-2 text-white rounded-lg bg-slate-500"
           onClick={resetForm}
         >
           Reset Details
